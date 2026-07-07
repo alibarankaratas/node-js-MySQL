@@ -1,0 +1,242 @@
+body {
+    background: red !important;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: #060816;
+    color: #f5f7ff;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.custom-navbar {
+    background: linear-gradient(135deg, #3a3a3a 0%, #2b2b2b 50%, #1f1f1f 100%);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    backdrop-filter: blur(10px);
+}
+
+.navbar-brand {
+    color: #0c23ec2a !important;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    font-size: 1.05rem;
+}
+
+.navbar-brand .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-right: 10px;
+    background: linear-gradient(135deg,#777,#444);
+    box-shadow: 0 0 18px rgba(255,255,255,.15);
+    animation: pulseGlow 2.8s ease-in-out infinite;
+}
+
+.nav-link {
+    color: #d6d6d6 !important;
+    font-weight: 600;
+    padding: .55rem .9rem !important;
+    position: relative;
+    transition: .25s;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: .9rem;
+    right: .9rem;
+    bottom: .2rem;
+    height: 2px;
+    background: #8d8d8d;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: .25s;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+    color: #ffffffd0 !important;
+    transform: translateY(-1px);
+}
+
+.nav-link:hover::after,
+.nav-link:focus::after {
+    transform: scaleX(1);
+}
+
+/* CTA Button */
+
+.nav-cta {
+    border-radius: 999px;
+    padding: .5rem 1rem !important;
+    margin-left: .4rem;
+    background: linear-gradient(135deg,#555,#2f2f2f) !important;
+    color: #fff !important;
+    border: none !important;
+    box-shadow: 0 8px 20px rgba(0,0,0,.25);
+    animation: floatPulse 2.8s ease-in-out infinite;
+}
+
+.nav-cta:hover {
+    background: linear-gradient(135deg,#666,#444);
+    color: white;
+}
+
+.navbar-toggler {
+    border-color: rgba(255,255,255,.2);
+}
+
+.navbar-toggler-icon {
+    filter: invert(100%);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.jumbotron {
+    background: linear-gradient(135deg,#0f1724 0%,#171b2f 70%,#1f2740 100%);
+    color: white;
+    border: 1px solid rgba(255,255,255,.08);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+.jumbotron .display-4 {
+    font-weight: 800;
+    text-shadow: 0 6px 18px rgba(0,0,0,.45);
+    background: linear-gradient(90deg,#ffffff,#bfbfbf,#8d8d8d);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientShift 4s ease infinite;
+}
+
+.animated-heading {
+    display: inline-block;
+    position: relative;
+}
+
+.animated-heading::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    height: 3px;
+    width: 0;
+    background: linear-gradient(90deg,#ffffff,#888);
+    border-radius: 999px;
+    transition: .35s;
+}
+
+.animated-heading:hover::after {
+    width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: #eef4ff;
+    text-shadow: 0 3px 12px rgba(0,0,0,.4);
+}
+
+p {
+    color: #d5d5d5;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+    background: #111827;
+    color: #f2f4f7;
+    border: 1px solid rgba(255,255,255,.08);
+    box-shadow: 0 10px 30px rgba(0,0,0,.2);
+}
+
+.card-header {
+    background: #1b2338;
+    color: #fff;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.card-body {
+    color: #d8d8d8;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    color: #9aa4b2;
+    font-size: 14px;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes pulseGlow {
+    0%,
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 18px rgba(255,255,255,.15);
+    }
+    50% {
+        transform: scale(1.06);
+        box-shadow: 0 0 28px rgba(255,255,255,.25);
+    }
+}
+
+@keyframes floatPulse {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-2px);
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width:576px) {
+
+    .navbar-brand {
+        font-size: .95rem;
+    }
+
+    .nav-cta {
+        margin-left: 0;
+        margin-top: .35rem;
+    }
+
+}
